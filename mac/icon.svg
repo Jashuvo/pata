@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6a4d"/><stop offset="1" stop-color="#0f3a2a"/></linearGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3efe6"/></linearGradient>
+    <clipPath id="leaf"><path id="l" d="M288 756 C 214 560 262 372 432 284 C 548 224 664 236 772 236 C 776 352 778 470 712 584 C 622 740 460 796 288 756 Z"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#g)"/>
+  <path d="M302 776 C 228 580 276 392 446 304 C 562 244 678 256 786 256 C 790 372 792 490 726 604 C 636 760 474 816 302 776 Z" fill="#0a2a1e" opacity=".35"/>
+  <path d="M288 756 C 214 560 262 372 432 284 C 548 224 664 236 772 236 C 776 352 778 470 712 584 C 622 740 460 796 288 756 Z" fill="url(#p)"/>
+  <g clip-path="url(#leaf)" stroke="#8fbfa4" stroke-width="26" stroke-linecap="round" fill="none">
+    <path d="M424 604 L 330 560"/><path d="M500 520 L 340 452"/><path d="M576 436 L 430 372"/><path d="M640 366 L 540 318"/>
+    <path d="M424 604 L 474 712"/><path d="M500 520 L 580 676"/><path d="M576 436 L 660 590"/><path d="M640 366 L 706 470"/>
+  </g>
+  <path d="M222 822 C 330 690 520 500 730 278" stroke="#f2b61c" stroke-width="34" stroke-linecap="round" fill="none"/>
+</svg>

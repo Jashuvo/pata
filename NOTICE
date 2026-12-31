@@ -1,0 +1,25 @@
+Pata
+Copyright 2026 Jashuvo
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Pata is not made by, connected with or endorsed by Apple or any other company named in it.
+
+Inside the app and the installer, not in this repository. `npm run vendor` fetches them and makes them smaller.
+  markdown-it and its plugins, js-yaml, KaTeX with its fonts, Mermaid, Shiki, github-slugger. MIT
+  DOMPurify. Apache License 2.0 (it can also be had under the MPL 2.0)
+  jsdiff. BSD 3-Clause
+  Lucide icons. ISC and MIT. Their outlines are also in web/src/icons.js
+  Noto Serif Bengali and Amiri, fonts. SIL Open Font License 1.1
+  What those stand on in turn, such as D3, Cytoscape and Chevrotain in Mermaid.
+  licenses/libraries.txt has every name, version and license text.
+
+  One of them asks for a word more: Mermaid holds the Eclipse Layout Kernel (elkjs), under the Eclipse Public License 2.0,
+  unchanged. Its source is at github.com/kieler/elkjs and github.com/eclipse-elk/elk.
+
+  The colours for code come from grammars that Shiki gathers from many projects. licenses/grammars.txt names each one
+  with its source and license. Those for HCL and Terraform are under the Mozilla Public License 2.0, unchanged but for
+  spaces, and their source is where that file says. For six (AppleScript, GLSL, Kusto, MATLAB, TOML, YAML) Shiki lists no
+  license text, and the file says where they come from.
+
+One change is made on the way: tools/vendor.mjs has markdown-it set its token fields by plain assignment, for speed.

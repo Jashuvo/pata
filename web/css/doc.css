@@ -1,0 +1,196 @@
+/* The document: everything is sized from the reader's text size, so the whole page scales together. */
+.doc { position: relative; font: 400 var(--size)/1.62 var(--text); color: var(--ink); max-width: calc(var(--measure) + 3.4em); margin: 0 auto; padding: 1.6em 1.7em 24vh; overflow-wrap: break-word; font-kerning: normal; font-variant-ligatures: common-ligatures; -webkit-text-size-adjust: 100%; }
+.doc *, .doc *::before, .doc *::after { box-sizing: border-box; }
+.doc > * { margin: 0 0 1em; }
+.b { position: relative; }
+/* In a very long file, blocks off screen are not laid out. That clips each block to its box, so the box takes in the margin where folds and change bars sit. */
+.long > .b { content-visibility: auto; contain-intrinsic-size: auto 5em; margin-inline: -1.7em; padding-inline: 1.7em; }
+.long > .b:has(> .tablebox, > .codebox, > .diagram) { content-visibility: visible; }
+.b > :first-child { margin-top: 0; } .b > :last-child { margin-bottom: 0; }
+.doc :is(p, ul, ol, blockquote, table, figure, dl, details, pre) { margin: 0 0 .85em; }
+.doc :is(li, blockquote, td, th, dd, details, .callout, .footnote-pop) > :last-child { margin-bottom: 0; }
+.doc p { text-wrap: pretty; hanging-punctuation: first allow-end last; }
+.doc [align="center"] { text-align: center; } .doc [align="right"] { text-align: end; } .doc [align="left"] { text-align: start; }
+
+/* Scripts with taller letters get more room */
+.doc .s-bn, .doc .s-hi { line-height: 1.85; }
+.doc .s-ar { line-height: 1.95; } .doc .s-ar:not(h1, h2, h3, h4, h5, h6) { font-size: 1.14em; }
+.doc .s-ar .s-ar:not(h1, h2, h3, h4, h5, h6) { font-size: 1em; }
+.doc :is(h1, h2, h3):is(.s-bn, .s-hi) { line-height: 1.45; } .doc :is(h1, h2, h3).s-ar { line-height: 1.5; }
+
+/* Headings */
+.doc :is(h1, h2, h3, h4, h5, h6) { position: relative; font-family: var(--head); font-weight: 650; line-height: 1.2; letter-spacing: var(--track); text-wrap: balance; margin: 0; }
+.doc :is(h1, h2, h3, h4, h5, h6):is(.s-ar, .s-bn, .s-hi) { letter-spacing: 0; } /* spacing would break joined letters */
+.doc h1 { font-size: 2.2em; line-height: 1.1; letter-spacing: -.02em; }
+.doc h2 { font-size: 1.52em; } .doc h3 { font-size: 1.22em; } .doc h4 { font-size: 1.05em; }
+.doc h5 { font-size: 1em; font-weight: 600; } .doc h6 { font-size: 1em; font-weight: 600; color: var(--dim); }
+.h-1 { margin: 1.4em 0 1.1em; } .h-2 { margin: 2.5em 0 .85em; } .h-3 { margin: 1.9em 0 .6em; } .h-4, .h-5, .h-6 { margin: 1.5em 0 .45em; }
+.doc > .b:first-child, .doc > .front + .b { margin-top: 0; }
+.h-1 + .h-2, .h-2 + .h-3, .h-3 + .h-4 { margin-top: 1em; }
+.doc :is(h1, h2, h3, h4) code { font-size: .84em; }
+.fold { position: absolute; inset-inline-start: -26px; top: 0; height: 1.2em; width: 24px; display: grid; place-items: center; color: var(--dim); opacity: 0; border-radius: 6px; }
+.b:hover > * > .fold, .fold:focus-visible, .shut .fold { opacity: 1; }
+.fold:hover { color: var(--ink); }
+.shut .fold svg { transform: rotate(-90deg); }
+.shut > :first-child::after { content: " …"; color: var(--dim); font-weight: 400; }
+
+/* Links */
+.doc a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .17em; cursor: pointer; border-radius: 3px; }
+.doc a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.doc a.import { font-family: var(--mono); font-size: .86em; }
+.doc a.broken { color: var(--bad); text-decoration-style: wavy; text-decoration-color: currentColor; }
+.doc a:has(> img:only-child) { text-decoration: none; }
+
+/* Lists */
+.doc :is(ul, ol) { padding-inline-start: 1.45em; }
+.doc li { margin: .28em 0; } .doc li > :is(ul, ol) { margin: .28em 0; } .doc li > p { margin-bottom: .5em; }
+.doc ul { list-style: disc; } .doc ul ul { list-style: circle; } .doc ol { list-style: decimal; }
+.doc li::marker { color: var(--link); } .doc ol > li::marker { font-variant-numeric: tabular-nums; }
+.doc li.has-task { list-style: none; position: relative; }
+.doc .tick { -webkit-appearance: none; appearance: none; position: absolute; inset-inline-start: -1.45em; top: .3em; width: 1.02em; height: 1.02em; margin: 0; border: 1.5px solid var(--dim); border-radius: .28em; background: var(--page); font-size: 1em; }
+.doc .tick:not(:disabled):hover { border-color: var(--link); }
+.doc .tick:checked { border-color: var(--link); background: var(--link); }
+.doc .tick:checked::after { content: ""; position: absolute; left: 32%; top: 10%; width: 30%; height: 58%; border: solid var(--page); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.doc li.done { color: var(--dim); }
+.doc dt { font-weight: 650; margin-top: .7em; } .doc dd { margin: 0; padding-inline-start: 1.45em; }
+
+/* Words */
+.doc :is(strong, b) { font-weight: 660; }
+.doc code, .doc kbd, .doc samp, .doc tt { font-family: var(--mono); font-size: .86em; }
+.doc :not(pre) > code { padding: .13em .36em; border-radius: .34em; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); overflow-wrap: anywhere; unicode-bidi: isolate; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* In a large heading the box would reach into the lines above and below */
+.doc h1 :not(pre) > code, .doc h1 > code { font-size: .74em; padding: .06em .3em; border-radius: .26em; vertical-align: .04em; } .doc h2 > code { font-size: .8em; padding-block: .07em; }
+/* Titles and captions in Bengali or Arabic are often put between backticks: they read better in their own face */
+.doc code:is(.s-bn, .s-hi, .s-ar) { font-family: var(--text); line-height: inherit; font-size: .96em; }
+.doc :not(pre) > code { cursor: pointer; } .doc :not(pre) > code:hover { background: var(--press); }
+.doc :is(.before, a) code { cursor: inherit; }
+.doc kbd { font-family: var(--ui); padding: .14em .45em; border-radius: .36em; color: var(--ink); background: var(--page); box-shadow: inset 0 0 0 1px var(--line), 0 1.5px 0 var(--line); letter-spacing: 0; white-space: nowrap; }
+.doc mark { background: var(--hl-yellow); color: inherit; padding: .05em .15em; border-radius: .2em; }
+.doc ins { text-decoration-color: var(--good); } .doc :is(del, s, strike) { color: var(--dim); }
+.doc abbr[title] { text-decoration: underline dotted; text-underline-offset: .2em; cursor: help; }
+.doc :is(sup, sub) { font-size: .74em; line-height: 0; }
+.doc small { font-size: .84em; }
+
+.doc blockquote { padding-inline-start: 1.1em; border-inline-start: 3px solid var(--sun); color: color-mix(in srgb, var(--ink) 80%, var(--page)); }
+.doc blockquote blockquote { margin-top: .6em; }
+.doc hr { height: 6px; border: 0; margin: 2.2em auto; width: 54px; background: radial-gradient(circle, var(--dim) 2.4px, transparent 2.9px) 0 0 / 18px 6px; opacity: .7; }
+
+/* Callouts */
+.callout { --c: var(--info); --s: var(--info-soft); padding: .8em 1.05em .85em; border-radius: 10px; background: var(--s); }
+.callout-title { display: flex; align-items: center; gap: .5em; font: 650 .9em/1.4 var(--ui); color: var(--c); }
+.doc .callout > .callout-title { margin: 0 0 .35em; } .doc .callout > .callout-title:last-child { margin: 0; }
+.callout-title svg { flex: none; width: 1.2em; height: 1.2em; }
+.callout.tip { --c: var(--good); --s: var(--good-soft); } .callout.important, .callout.example { --c: var(--plum); --s: var(--plum-soft); }
+.callout.warning { --c: var(--warn); --s: var(--warn-soft); } .callout.caution { --c: var(--bad); --s: var(--bad-soft); } .callout.quote { --c: var(--dim); --s: var(--soft); }
+.callout :not(pre) > code { background: color-mix(in srgb, var(--page) 70%, transparent); }
+
+/* Code */
+.codebox { position: relative; border-radius: 10px; background: var(--soft); overflow: hidden; }
+.doc .codebox figcaption { display: flex; align-items: center; gap: 2px; height: 32px; padding: 0 6px 0 14px; color: var(--dim); font: 12.5px var(--ui); }
+.codebox figcaption span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.codebox figcaption .icon { width: 26px; height: 26px; opacity: .6; }
+.codebox:hover figcaption .icon, .codebox figcaption .icon:focus-visible { opacity: 1; }
+.doc pre { font-family: var(--mono); font-size: .8em; line-height: 1.6; margin: 0; overflow-x: auto; tab-size: 4; white-space: pre; text-align: left; outline-offset: -2px; }
+.doc pre code { font-size: 1em; display: block; min-width: max-content; }
+.codebox pre { padding: 2px 16px 14px; }
+.doc pre code:is(.s-bn, .s-hi, .s-ar) { font-size: 1.16em; line-height: 1.8; }
+/* Plain text needs no name above it, only its Copy button */
+.doc .codebox.bare figcaption { position: absolute; z-index: 1; top: 5px; inset-inline-end: 5px; height: auto; padding: 0; border-radius: 9px; background: var(--soft); }
+.codebox.bare figcaption span { display: none; } .codebox.bare pre { padding: 13px 48px 14px 16px; }
+.doc pre.plain, .diagram pre { padding: 14px 16px; border-radius: 10px; background: var(--soft); }
+.codebox.wrap pre, .wrap-code .codebox pre { white-space: pre-wrap; overflow-wrap: anywhere; } .codebox.wrap code, .wrap-code .codebox code { min-width: 0; }
+.line.lit, .line.add, .line.del { display: inline-block; min-width: 100%; margin-inline: -16px; padding-inline: 16px; box-sizing: content-box; }
+.line.lit { background: var(--sun-soft); box-shadow: inset 3px 0 0 var(--sun); }
+.line.add { background: var(--good-soft); } .line.del { background: var(--bad-soft); }
+.numbers .codebox code { counter-reset: n; } .numbers .codebox .line { counter-increment: n; }
+.numbers .codebox .line::before { content: counter(n); display: inline-block; width: 2.6em; margin-inline-start: -.4em; padding-inline-end: 1.1em; text-align: right; color: var(--dim); opacity: .75; -webkit-user-select: none; user-select: none; }
+
+/* Tables */
+.tablebox { position: relative; }
+.scroll { overflow-x: auto; }
+.tablebox .scroll { border-radius: 10px; border: 1px solid var(--line); }
+.tablebox.goes-on::after { content: ""; position: absolute; inset-block: 1px; inset-inline-end: 1px; width: 32px; border-start-end-radius: 9px; border-end-end-radius: 9px; background: linear-gradient(to right, transparent, var(--page)); pointer-events: none; }
+.tablebox.goes-on:dir(rtl)::after { background: linear-gradient(to left, transparent, var(--page)); }
+.doc table { width: auto; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9em; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.doc :is(th, td) { padding: .6em .95em; text-align: start; vertical-align: top; border-top: 1px solid var(--line); overflow-wrap: normal; min-width: 4em; max-width: 25em; }
+.doc th.w-1 { min-width: 7.5em; } .doc th.w-2 { min-width: 10em; } .doc th.w-3 { min-width: 13em; }
+.doc :is(th, td) code { overflow-wrap: normal; }
+.doc :is(th, td)[align="right"] { text-align: right; } .doc :is(th, td)[align="center"] { text-align: center; }
+.doc thead th { border-top: 0; font-weight: 650; background: var(--soft); vertical-align: bottom; }
+.doc tbody tr:first-child > * { border-top: 0; }
+.doc tbody tr:hover > * { background: color-mix(in srgb, var(--soft) 55%, transparent); }
+.sorts { cursor: default; } .sorts:hover { color: var(--link); }
+.sorts[aria-sort]::after { content: " ↑"; color: var(--link); } .sorts[aria-sort="descending"]::after { content: " ↓"; }
+.tools { position: absolute; z-index: 1; top: 5px; inset-inline-end: 5px; display: flex; opacity: 0; border-radius: 7px; background: var(--page); box-shadow: 0 0 0 1px var(--line); }
+:is(.tablebox, .diagram):hover > .tools, .tools:focus-within { opacity: 1; }
+
+/* A table, a diagram or code that needs the room may use the margins */
+#stage { container-type: inline-size; }
+.doc > .wide { --out: clamp(0px, (100cqw - var(--measure) * 1 - 3.4em) / 2, 9em); margin-inline: calc(-1 * var(--out)) !important; }
+
+.doc.natural table { width: max-content; min-width: 0; }
+
+/* Pictures and diagrams */
+.doc img { max-width: 100%; vertical-align: middle; border-radius: 6px; } .doc img:is([width], :not([height])) { height: auto; }
+.b > p > img.ready:only-child, .b > figure > img { display: block; margin-inline: auto; }
+.doc img.ready { cursor: zoom-in; } .doc a img.ready { cursor: pointer; }
+.no-image { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: .2em .65em; border-radius: 7px; background: var(--soft); color: var(--dim); font: 13px/1.5 var(--ui); vertical-align: middle; }
+.no-image svg { flex: none; } .no-image small { opacity: .85; } .no-image.broken { color: var(--bad); }
+.diagram { position: relative; padding: 14px 0; text-align: center; overflow-x: auto; }
+.diagram img { border-radius: 0; }
+.wait { min-height: 180px; display: grid; place-items: center; color: var(--dim); font: 13px var(--ui); border-radius: 10px; background: var(--soft); }
+.diagram-error { display: flex; align-items: center; gap: 7px; text-align: start; color: var(--bad); font: 13px/1.45 var(--ui); }
+.doc figcaption { font-size: .86em; color: var(--dim); }
+
+/* Maths */
+.math.block { display: block; overflow-x: auto; overflow-y: hidden; padding: .3em 0; text-align: center; }
+.math.raw { font-family: var(--mono); font-size: .86em; white-space: pre-wrap; }
+.doc .katex { font-size: 1.1em; } .doc .katex-display { margin: 0; }
+
+/* Details, properties, footnotes */
+.doc details:not(.callout) { padding: .65em 1em; border-radius: 10px; background: var(--soft); }
+.doc summary { cursor: default; font-weight: 600; } .doc details[open] > summary { margin-bottom: .55em; }
+.doc summary::marker { color: var(--link); }
+.doc .front { font-size: .84em; font-family: var(--ui); }
+.front dl { display: grid; grid-template-columns: fit-content(34%) minmax(0, 1fr); gap: .3em 1.1em; margin: 0; }
+.front dt { font-weight: 400; margin: 0; color: var(--dim); overflow-wrap: anywhere; } .front dd { padding: 0; overflow-wrap: anywhere; }
+.tag { display: inline-block; margin: 0 .35em .2em 0; padding: 0 .55em; border-radius: 1em; background: var(--press); }
+.footnotes { margin-top: 2.6em; padding-top: 1.1em; border-top: 1px solid var(--line); font-size: .88em; }
+.footnote-ref a { text-decoration: none; font-weight: 600; padding: 0 .15em; } .footnote-backref { text-decoration: none; }
+.footnote-pop.doc { font-size: 15px; padding: 12px 16px; margin: 0; max-width: 360px; }
+.empty { color: var(--dim); }
+
+/* What changed: a bar beside the block, and the new words marked inside it */
+.is-added::before, .is-changed::before { content: ""; position: absolute; inset-block: .1em; inset-inline-start: -18px; width: 4px; border-radius: 2px; background: var(--good); }
+.is-changed::before { background: var(--sun); }
+.long > :is(.is-added, .is-changed)::before { inset-inline-start: calc(1.7em - 18px); }
+.was { position: absolute; inset-inline-end: 0; top: -1.75em; z-index: 2; padding: 1px 8px; border-radius: 6px; background: var(--page); box-shadow: 0 0 0 1px var(--line); color: var(--dim); font: 12px/1.6 var(--ui); opacity: 0; }
+.long > .b > .was { top: 0; inset-inline-end: 1.7em; }
+.b:hover > .was, .was:focus-visible, .was[aria-expanded="true"] { opacity: 1; }
+.before { position: relative; margin-top: .8em; padding: .7em 1em; border-radius: 10px; background: var(--bad-soft); font-size: .92em; }
+.gone { position: relative; } .gone::before { content: ""; position: absolute; inset-inline-start: -18px; top: .35em; width: 4px; height: 1em; border-radius: 2px; background: var(--bad); }
+.gone > button { font: 12.5px/1.6 var(--ui); color: var(--bad); padding: 1px 6px; margin-inline-start: -6px; border-radius: 6px; } .gone > button:hover { background: var(--bad-soft); }
+
+::highlight(mark-yellow) { background-color: var(--hl-yellow); } ::highlight(mark-green) { background-color: var(--hl-green); }
+::highlight(mark-blue) { background-color: var(--hl-blue); } ::highlight(mark-rose) { background-color: var(--hl-rose); }
+::highlight(changed) { background-color: var(--sun-soft); }
+::highlight(spoken) { background-color: var(--info-soft); }
+::highlight(find) { background-color: var(--hl-yellow); } ::highlight(find-now) { background-color: #ff9a3d; color: #1c1206; }
+@keyframes flash { from { background-color: var(--sun-soft); } }
+.flash { border-radius: 6px; animation: flash 1.5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; outline: 2px solid var(--sun); } }
+
+.source { padding: 20px 24px 40vh; } .source pre { font: 13px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.source code { counter-reset: n; } .source .line { counter-increment: n; }
+.source .line::before { content: counter(n); display: inline-block; width: 3.2em; padding-inline-end: 1.2em; text-align: right; color: var(--dim); opacity: .7; -webkit-user-select: none; user-select: none; }
+
+@media print {
+  :root:root:root:root { color-scheme: light; --page: #fff; --ink: #111; --dim: #555; --line: #ddd; --soft: #f5f5f5; --press: #eee; --link: #0b5a3d; --good-soft: #eaf5ee; --warn-soft: #fdf5e2; --bad-soft: #fcedeb; --info-soft: #eaf2f8; --plum-soft: #f3eefa; --sun-soft: #fdf5de; --good: #1c7a4a; --warn: #8a5a00; --bad: #b3322a; --info: #1d5f8a; --plum: #6b3fa0; --hl-yellow: #ffe27a; --hl-green: #b9e8b4; --hl-blue: #b5dcf7; --hl-rose: #ffc9cf; --c-token-constant: #1d5f8a; --c-token-string: #1c7040; --c-token-comment: #66736b; --c-token-keyword: #a6313d; --c-token-parameter: #7a4b00; --c-token-function: #6b3fa0; --c-token-string-expression: #1c7040; --c-token-punctuation: #55635b; --c-token-link: #0b6a47; }
+  .doc { font-size: 11pt; max-width: none; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .doc [data-ui]:not(figcaption), .doc .is-added::before, .doc .is-changed::before, .doc .gone { display: none !important; }
+  .codebox figcaption .icon, .codebox.bare figcaption { display: none; } .doc pre { white-space: pre-wrap; overflow-wrap: anywhere; } .doc pre code { min-width: 0; }
+  .b { content-visibility: visible !important; } .doc > .wide { margin-inline: 0 !important; } .scroll { overflow: visible; } .tablebox.goes-on::after { display: none; }
+  .doc :is(th.w-1, th.w-2, th.w-3) { min-width: 4em; } .doc :is(th, td) { overflow-wrap: break-word; } .doc :is(th, td) code { overflow-wrap: anywhere; }
+  .doc :is(h1, h2, h3, h4) { break-after: avoid; } .doc :is(tr, img, .callout, .diagram) { break-inside: avoid; } .codebox { break-inside: auto; }
+  #stage { container-type: normal; }
+}

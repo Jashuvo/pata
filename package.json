@@ -1,0 +1,41 @@
+{
+  "name": "pata-reader",
+  "private": true,
+  "version": "2.3.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Pata, a light Markdown reader for the Mac: a small native window around the system's own web view.",
+  "scripts": {
+    "test": "node test/app.test.mjs && node test/hostile.test.mjs && node test/styles.test.mjs && node test/preview.test.mjs",
+    "test:mac-code": "sh tools/check-mac.sh",
+    "speed": "node test/speed.mjs",
+    "vendor": "node tools/vendor.mjs && node tools/icons.mjs",
+    "build": "node tools/build.mjs",
+    "pack": "sh tools/pack.sh"
+  },
+  "devDependencies": {
+    "@fontsource-variable/noto-serif-bengali": "^5.3.1",
+    "@fontsource/amiri": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@shikijs/core": "^4.6.1",
+    "@shikijs/engine-javascript": "^4.6.1",
+    "@shikijs/langs": "^4.6.1",
+    "diff": "^9.0.0",
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.28.2",
+    "github-slugger": "^2.0.0",
+    "js-yaml": "^5.6.0",
+    "jsdom": "^31.3.0",
+    "katex": "^0.19.1",
+    "lucide-static": "^1.91.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-abbr": "^2.0.0",
+    "markdown-it-deflist": "^4.0.0",
+    "markdown-it-emoji": "^3.1.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-ins": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
+    "mermaid": "^12.4.1",
+    "shiki": "^4.6.1"
+  }
+}

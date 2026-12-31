@@ -1,0 +1,9 @@
+node_modules/
+dist/
+web/vendor/
+licenses/
+docs/
+mac/tests/stubs/
+graphify-out/
+*.icns
+*.png
