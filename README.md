@@ -1,18 +1,46 @@
+![Pata: the Markdown reader that shows what changed](docs/pictures/banner.png)
+
 # Pata
 
-A light Markdown reader for the Mac that shows you what changed.
+[![Latest release](https://img.shields.io/github/v/release/Jashuvo/pata)](https://github.com/Jashuvo/pata/releases/latest) ![macOS: 14+](https://img.shields.io/badge/macOS-14%2B-111111) ![size: about 11 MB](https://img.shields.io/badge/size-about%2011%20MB-0b7a5c) ![license: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)
+
+**[Download the installer](../../releases/latest)** · [Screenshots](#screenshots) · [What it does](#what-it-does) · [Who it is for](#who-it-is-for) · [Private](#private) · [Questions](#questions)
 
 Pata opens `.md` files and folders, sets them like a printed page, and marks every edit since you last read them, made by you, a colleague or an agent. It is one native window around the web view macOS already has: about 11 MB, no account, no tracking, nothing running once you close it. *Pata* (পাতা) is Bengali for a page, and for a leaf.
 
+## Who it is for
+
+- **Working with coding agents:** they rewrite plans, specs and notes. Pata shows which lines moved since you last read them, and ⇧⌘J follows along as they are saved.
+- **Reading shared docs:** a colleague edits a file; you read only what is new.
+- **Keeping notes in folders:** search, wiki links, backlinks, highlights.
+- **Writing in Bengali or Arabic:** fonts and settings made for them.
+
+```mermaid
+flowchart LR
+  A[You read a file] --> B[Pata keeps the text you read]
+  B --> C[The file is edited<br>by you, a colleague or an agent]
+  C --> D[Changed blocks are marked,<br>old version one press away]
+```
+
+## Screenshots
+
+### What changed
+
 ![A plan with three edits marked beside the text, the files on the left, the contents on the right](docs/pictures/1-changes.png)
+
+### By night
 
 ![By night: a page with numbered steps, server settings in colour and a warning](docs/pictures/2-by-night.png)
 
+### Tables, diagrams, maths
+
 ![A table, a diagram and a formula](docs/pictures/3-diagrams-and-maths.png)
+
+### Bengali
 
 ![A menu in English and Bengali](docs/pictures/4-bengali.png)
 
-The pictures show made-up documents, the ones in [docs/sample](docs/sample). They are Pata's own page drawn in WebKit outside a Mac, so the typeface and the edge of the window differ from what you will see.
+The pictures show made-up documents, the ones in [docs/sample](docs/sample). The first, second and fourth are the real window on a Mac. The third is Pata's own page drawn in WebKit outside a Mac, so its typeface differs from what you will see.
 
 ## Install
 
@@ -41,6 +69,16 @@ Opening `.md` files from Finder is a setting you turn on in the app: **Pata > Op
 - **The page:** a see-through Mac sidebar or one of four colour frames, by day and night, four typefaces, callouts, footnotes, maths, Mermaid diagrams, code colours for 97 languages, sortable tables, folding, and proper settings for Bengali and Arabic.
 - **Reading:** highlights and notes kept beside the file, find with patterns, reading aloud, your place kept in every file, print to PDF, one-file HTML.
 - **One kind of edit:** ticking a task box changes that one character in the file, after you allow it once.
+
+## Questions
+
+**Can it edit files?** It is a reader. The one edit is ticking a task box.
+
+**Why a script and no app download?** A ready app would need a paid Apple certificate, or macOS would warn you. The script builds it on your Mac and downloads nothing.
+
+**How do I remove it?** `sh install-pata.sh remove` moves the app and its records to the Trash.
+
+**Is there a Windows or Linux version?** No. It is built on macOS's own web view.
 
 ## Light
 

@@ -50,6 +50,7 @@ picture() { # name, colours, light or dark, file on show, other tab, whether to 
   printf '{"edition":2,"look":"%s","palette":"%s","roots":["%s"],"tabs":["%s","%s"],"at":1,"rail":true,"side":true}' "$3" "$2" "$folder" "$folder/$5" "$folder/$4" > "$T/records/prefs.json"
   open -n --env "PATA_RECORDS=$T/records" "$app"
   sleep 4
+  [ "$6" = edit ] || sleep 9
   if [ "$6" = edit ]; then
     sed -e 's/Friday, 3 April/Friday, 10 April/' -e 's/- \[ \] Paint the sign/- [x] Paint the sign/' "$folder/$4" > "$T/new"; cat "$T/new" > "$folder/$4"
     sleep 9
@@ -65,5 +66,6 @@ picture() { # name, colours, light or dark, file on show, other tab, whether to 
 }
 picture 1-changes.png glass light plan.md README.md edit
 picture 2-by-night.png ink dark notes/website.md menu.md look
-cp "$T/1-changes.png" "$T/2-by-night.png" "$out/"
-echo "Two pictures are in $out. Look at them before they go anywhere."
+picture 4-bengali.png glass light menu.md plan.md look
+cp "$T/1-changes.png" "$T/2-by-night.png" "$T/4-bengali.png" "$out/"
+echo "Three pictures are in $out. Look at them before they go anywhere."
